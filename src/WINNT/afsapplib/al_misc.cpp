@@ -21,6 +21,16 @@ extern "C" {
 #include "al_dynlink.h"
 #include <WINNT/TaAfsAdmSvrClient.h>
 
+#if defined(_MSC_VER) && _MSC_VER >= 1900
+/*
+ * Visual Studio 2015 (_MSC_VER 1900) split the CRT into ucrt.lib and
+ * vcruntime.lib.  This DLL has its own entry point, so the CRT startup
+ * code that names them is not linked.
+ */
+# pragma comment(lib, "ucrt.lib")
+# pragma comment(lib, "vcruntime.lib")
+#endif
+
 
 /*
  * DEFINITIONS ________________________________________________________________

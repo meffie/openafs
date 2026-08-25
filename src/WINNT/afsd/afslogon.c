@@ -43,6 +43,16 @@
 
 #include <WINNT\afsreg.h>
 
+#if defined(_MSC_VER) && _MSC_VER >= 1900
+/*
+ * Visual Studio 2015 (_MSC_VER 1900) split the CRT into ucrt.lib and
+ * vcruntime.lib.  This DLL has its own entry point, so the CRT startup
+ * code that names them is not linked.
+ */
+# pragma comment(lib, "ucrt.lib")
+# pragma comment(lib, "vcruntime.lib")
+#endif
+
 DWORD TraceOption = 0;
 DWORD Debug = 0;
 
