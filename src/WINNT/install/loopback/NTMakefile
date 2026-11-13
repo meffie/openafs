@@ -27,15 +27,16 @@ DLLLIBFILES=\
 
 LINK=link
 
-# Figure out which DDK include path we require
-!IF EXIST ($(NTDDKDIR)\netcfgx.h)
+# Figure out which DDK include path we require.  The Windows 10 SDK
+# has netcfgx.h in its um directory, which is on the include path.
+!IF EXIST ("$(NTDDKDIR)\netcfgx.h")
 DDK_INCL = $(NTDDKDIR)
-!ELSEIF EXIST ($(NTDDKDIR)\INC\WNET\netcfgx.h)
+!ELSEIF EXIST ("$(NTDDKDIR)\INC\WNET\netcfgx.h")
 DDK_INCL = $(NTDDKDIR)\INC\WNET
-!ELSEIF EXIST ($(NTDDKDIR)\INC\API\netcfgx.h)
+!ELSEIF EXIST ("$(NTDDKDIR)\INC\API\netcfgx.h")
 DDK_INCL = $(NTDDKDIR)\INC\API
 !ELSE
-!ERROR netcfgx.h header file cannot be found.  DDK improperly configured.
+DDK_INCL =
 !ENDIF
 
 # DDK version 6001 and above contain SDK header files and come with
