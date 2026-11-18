@@ -192,7 +192,12 @@ APPVER=5.02
 
 PATH = $(AFSDEV_BIN);$(DESTDIR)\lib;$(PATH)
 
+# Win32.Mak does not support targets after Windows 7.
+!IF $(AFSVER_CL) >= 1900
+!INCLUDE $(SRC)\config\NTMakefile.msvc
+!ELSE
 !INCLUDE <WIN32.MAK>
+!ENDIF
 
 # Extend and/or supplement definitions in WIN32.MAK.
 
