@@ -722,10 +722,13 @@ afsd_InitCM(char **reasonP)
     }
 
     dummyLen = sizeof(cacheSize);
-    code = RegQueryValueEx(parmKey, "CacheSize", NULL, NULL,
+    code = RegQueryValueEx(parmKey, "CacheSize", NULL, &regType,
                             (BYTE *) &cacheSize, &dummyLen);
-    if (code != ERROR_SUCCESS)
+    if (code != ERROR_SUCCESS || regType != REG_DWORD || cacheSize == 0) {
+        afsi_log("No valid cache size set, using default %u",
+                 CM_CONFIGDEFAULT_CACHESIZE);
         cacheSize = CM_CONFIGDEFAULT_CACHESIZE;
+    }
 
 #if defined(_X86)
     /*
