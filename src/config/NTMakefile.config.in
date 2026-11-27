@@ -1,0 +1,44 @@
+# Copyright 2000, International Business Machines Corporation and others.
+# All Rights Reserved.
+# 
+# This software has been released under the terms of the IBM Public
+# License.  For details, see the LICENSE file in the top-level source
+# directory or online at http://www.openafs.org/dl/license10.html
+
+# Build settings for the NTMakefiles.  NTMakefile.config is generated
+# from NTMakefile.config.in by build-tools\win-config.py; run it again
+# instead of editing NTMakefile.config.
+
+# Top of the source tree.
+AFSROOT = @AFSROOT@
+
+# SYS_NAME selects src\config\NTMakefile.$(SYS_NAME).  AFSDEV_BUILDTYPE
+# is FREE or CHECKED.  AFSDEV_NODOCS skips building the documentation.
+# AFSVER_CL is the compiler version, as in _MSC_VER.
+SYS_NAME = @SYS_NAME@
+AFSDEV_BUILDTYPE = @AFSDEV_BUILDTYPE@
+AFSDEV_NODOCS = @AFSDEV_NODOCS@
+AFSVER_CL = @AFSVER_CL@
+CPU = @CPU@
+
+# Secure Endpoints Kerberos Compatibility (Heimdal) SDK.
+HEIMDALSDKDIR = @HEIMDALSDKDIR@
+
+# Compiler and Windows SDK tool, include, and library directories.
+MSVCDIR = @MSVCDIR@
+AFSDEV_BIN = @AFSDEV_BIN@
+AFSDEV_INCLUDE = @AFSDEV_INCLUDE@
+AFSDEV_LIB = @AFSDEV_LIB@
+
+# Installer packaging: the Visual C++ runtime redistributable directory,
+# and extra options for the WiX light command.
+VCREDISTDIR = @VCREDISTDIR@
+WIXLIGHTFLAGS = @WIXLIGHTFLAGS@
+
+# Code signing commands.  CODESIGN_USERLAND signs each program and DLL
+# and must end with $@, the file to sign.  CODESIGN_KERNEL signs the
+# redirector drivers, whose names afsrdr appends.  An unset command is
+# commented out, since the makefiles test whether these are defined,
+# and an empty macro still counts as defined.
+@IF_CODESIGN_USERLAND@CODESIGN_USERLAND = @CODESIGN_USERLAND@
+@IF_CODESIGN_KERNEL@CODESIGN_KERNEL = @CODESIGN_KERNEL@
